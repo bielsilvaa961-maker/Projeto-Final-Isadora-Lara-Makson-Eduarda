@@ -39,3 +39,218 @@ body {
     background-color: var(--fundo);
     flex: 1;
 }
+
+h1, h2, h3 {
+    color: var(--branco);
+}
+
+p {
+    color: var(--cinza);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+.cabecalho {
+    background-color: var(--preto);
+    min-height: 85px;
+    padding: 15px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.logo h2 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.logo p {
+    font-size: 9px;
+    color: var(--vermelho-suave);
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu a {
+    color: var(--cinza-menu);
+    padding: 12px 17px;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    background-color: var(--secundario);
+}
+
+.menu a.ativo {
+    background-color: var(--vermelho);
+    color: var(--branco);
+    font-weight: bold;
+}
+
+.perfil {
+    color: var(--cinza-claro);
+    font-size: 13px;
+}
+
+.introducao {
+    margin-bottom: 35px;
+}
+
+.introducao h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.introducao p {
+    font-size: 14px;
+}
+
+.card {
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.formulario-conta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.formulario h2 {
+    color: var(--vermelho-suave);
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: var(--cinza-claro);
+    font-size: 13px;
+    font-weight: bold;
+    margin: 17px 0 8px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--campo);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    color: var(--branco);
+    font-size: 13px;
+    outline: none;
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--cinza);
+}
+
+input::focus, textarea::focus {
+    background-color: var(--vermelho-secundario);
+}
+
+.botao {
+    display: inline-block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 13px;
+    background-color: var(--vermelho);
+    color: var(--branco);
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background-color: var(--vermelho-secundario);
+}
+
+.links-conta {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+.links-conta a {
+    color: var(--vermelho-suave);
+}
+
+.links-conta a:hover {
+    color: var(--coral);
+    text-decoration: underline;
+}
+
+.rodape {
+    background-color: var(--preto);
+    border-top: 1px solid var(--borda);
+    padding: 20px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.rodape strong {
+    color: var(--branco);
+    font-size: 12px;
+}
+
+.rodape p {
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.rodape > p {
+    margin: 0;
+}
+
+@media (max-width: 850px) {
+    .cabecalho, .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 650px) {
+    .formulario-conta {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho {
+        flex-direction: column;
+    }
+
+    .menu a {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .container {
+        width: 96%;
+        padding: 18px;
+    }
+
+    .rodape {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
