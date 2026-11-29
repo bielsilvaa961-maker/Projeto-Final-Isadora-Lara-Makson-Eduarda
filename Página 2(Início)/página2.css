@@ -144,6 +144,7 @@ body{
     background-color: var(--vermelho);
     color: var(--branco);
     padding: 12px 20px;
+    margin-top:10px ;
     font-size: 13px;
     font-weight: bold;
     text-decoration: none;
@@ -199,3 +200,151 @@ body{
     border-bottom: none;
 }
 
+/* Informações dos cards */
+
+.informacao{
+    margin-top: 15px;
+}
+
+.informacao h3{
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.informacao p{
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+/* Etiqueta secundária */
+
+.etiqueta.cinza{
+    color: var(--cinza);
+    font-size: 11px;
+}
+
+/* barra de progresso */
+
+.progresso{
+    width: 100%;
+    height: 20px;
+    background-color: var(--grafite);
+    text-align: center;
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.barra-progresso{
+    width: 100%;
+    height: 100%;
+}
+
+.progresso-atual{
+    width: 60%;
+    height: 100%;
+    background-color: var(--coral);
+    border-radius: 10px;
+}
+
+/* RODAPÉ */
+
+.rodape{
+    background-color: var(--fundo);
+    border-top: 1px solid var(--borda);
+    padding: 25px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.rodape p{
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+.links-rodape{
+    display: flex;
+    gap: 20px;
+}
+
+.links-rodape a{
+    color: var(--cinza-menu);
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.links-rodape a:hover{
+    color: var(--coral);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px){
+
+    .cabecalho{
+        flex-wrap: wrap;
+    }
+
+    .menu{
+        flex-wrap: wrap;
+    }
+
+    .grid-inicio{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .rodape{
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 650px){
+
+    .cabecalho{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu{
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .menu a{
+        padding: 10px;
+    }
+
+    .perfil{
+        align-self: flex-start;
+    }
+
+    .introducao h1{
+        font-size: 25px;
+    }
+
+    .banner-inicio{
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .banner-inicio h2{
+        font-size: 22px;
+    }
+
+    .grid-inicio{
+        grid-template-columns: 1fr;
+    }
+
+    .rodape{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .links-rodape{
+        flex-wrap: wrap;
+    }
+}
