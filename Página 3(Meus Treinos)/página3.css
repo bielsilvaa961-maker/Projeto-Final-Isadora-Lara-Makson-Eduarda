@@ -1,0 +1,238 @@
+:root {
+    --preto: #0D0D0D;
+    --fundo: #141414;
+    --branco: #ffffff;
+    --cartao: #1C1C1C;
+    --secundario: #252525;
+    --campo: #262626;
+    --grafite: #303030;
+    --borda: #3D3D3D;
+    --cinza: #D9D9D9;
+    --cinza-menu: #D5D5D5;
+    --cinza-claro: #D9D9D9;
+    --coral: #FF6B6B;
+    --vermelho: #8B0000;
+    --vermelho-secundario: #A52A2A;
+    --vinho: #800020;
+    --vermelho-suave: #CD5C5C;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--preto);
+    color: var(--branco);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CABEÇALHO E LOGO */
+
+.cabecalho{
+    background-color: var(--preto);
+    min-height: 85px;
+    padding: 15px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.logo h2{
+    font-size: 23px;
+    margin-bottom: 5px;
+    color: var(--branco);
+}
+
+.logo p{
+    font-size: 9px;
+    color: var(--vermelho-suave);
+    font-weight: bold;
+}
+
+/* MENU DE NAVEGAÇÃO */
+
+.menu{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu a{
+    color: var(--cinza-menu);
+    padding: 12px 17px;
+    font-size: 13px;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.menu a:hover{
+    background-color: var(--secundario);
+}
+
+.menu a.ativo{
+    background-color: var(--vermelho);
+    color: var(--branco);
+    font-weight: bold;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.container{
+    width: 96%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 25px 0;
+    flex: 1;
+}
+
+.layout-treinos{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.conteudo-principal{
+    min-width: 0;
+}
+
+/* FICHA DE TREINO */
+
+.ficha-treino{
+    margin-bottom: 15px;
+}
+
+.ficha-treino h1{
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.ficha-treino p{
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+/* DIAS DA SEMANA */
+
+.dias-semana{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.dia{
+    background-color: var(--secundario);
+    color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dia:hover{
+    background-color: var(--grafite);
+}
+
+.dia.ativo{
+    background-color: var(--vermelho);
+    border-color: var(--vermelho);
+    color: var(--branco);
+}
+
+/* TABELA DE TREINOS */
+
+.tabela-treinos{
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    overflow-x: auto;
+    margin-bottom: 22px;
+}
+
+.tabela-treinos h2{
+    font-size: 17px;
+    padding: 15px;
+}
+
+.tabela-treinos table{
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-treinos th{
+    background-color: var(--vermelho);
+    color: var(--branco);
+    padding: 12px;
+    font-size: 12px;
+}
+
+.tabela-treinos td{
+    padding: 9px 12px;
+    font-size: 12px;
+    color: var(--cinza);
+}
+
+.tabela-treinos tbody tr:nth-child(even){
+    background-color: var(--secundario);
+}
+
+.tabela-treinos tbody tr:hover{
+    background-color: var(--grafite);
+}
+
+/* BIBLIOTECA DE EXERCÍCIOS */
+
+.biblioteca-exercicios{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.biblioteca-exercicios h2{
+    grid-column: 1 / -1;
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+.card-exercicio{
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.card-exercicio:hover{
+    background-color: var(--secundario);
+    border-color: var(--vermelho-suave);
+}
+
+.card-exercicio img{
+    width: 45px;
+    height: 35px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.card-exercicio h3{
+    font-size: 13px;
+    color: var(--branco);
+}
