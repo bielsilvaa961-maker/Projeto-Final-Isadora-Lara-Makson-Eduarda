@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinos - Fit Kinesis</title>
+    <link rel="stylesheet" href="página3.css">
+</head>
+<body>
+<header class="cabecalho">
+    <div class="logo">
+        <h2>FIT KINESIS</h2>
+        <p>MOVIMENTO, DISCIPLINA E EVOLUÇÃO</p>
+    </div>
+    <nav class="menu">
+        <a href="index.html"> Início</a>
+        <a href="../treinos/index.html" class="ativo" aria-current="page">Treinos</a>
+        <a href="../saude/index.html">Saúde</a>
+        <a href="../loja/index.html">Loja</a>
+        <a href="../login/index.html">Conta</a>
+        <a href="../admin/index.html">Admin</a>  
+    </nav>
+</header>
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+        <div class="layout-treinos">
+            <div class="conteudo-principal">
+                <section class="ficha-treino">
+                    <h1>Minha ficha de treino</h1>
+                    <p>Selecione o dia e consulte os exercícios previstos.</p>
+                </section>
+                <!-- DIAS DA SEMANA -->
+                <nav class="dias-semana" aria-label="Dias de treino">
+                    <button type="button" class="dia ativo" aria-pressed="true">Seg</button>
+                    <button type="button" class="dia" aria-pressed="false">Ter</button>
+                    <button type="button" class="dia" aria-pressed="false">Qua</button>
+                    <button type="button" class="dia" aria-pressed="false">Qui</button>
+                    <button type="button" class="dia" aria-pressed="false">Sex</button>
+                    <button type="button" class="dia" aria-pressed="false">Sáb</button>
+                </nav>
+                <section class="tabela-treinos">
+                    <h2>Tabela de treinos da semana</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Dia</th>
+                                <th>Grupo muscular</th>
+                                <th>Exercícios principais</th>
+                                <th>Séries</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Segunda</td>
+                                <td>Peito</td>
+                                <td>Supino / crucifixo</td>
+                                <td>3 x 10</td>
+                            </tr>
+                            <tr>
+                                <td>Terça</td>
+                                <td>Costas</td>
+                                <td>Puxada / remada</td>
+                                <td>3 x 10</td>
+                            </tr>
+                            <tr>
+                                <td>Quarta</td>
+                                <td>Pernas</td>
+                                <td>Agachamento / leg press</td>
+                                <td>3 x 12</td>
+                            </tr>
+                            <tr>
+                                <td>Quinta</td>
+                                <td>Ombros</td>
+                                <td>Desenvolvimento / elevação</td>
+                                <td>3 x 10</td>
+                            </tr>
+                            <tr>
+                                <td>Sexta</td>
+                                <td>Braços</td>
+                                <td>Rosca / tríceps</td>
+                                <td>3 x 12</td>
+                            </tr>
+                            <tr>
+                                <td>Sábado</td>
+                                <td>Geral</td>
+                                <td>Atividade orientada</td>
+                                <td>2 x 12</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            <!-- BIBLIOTECA DE EXERCÍCIOS -->
+                <section class="biblioteca-exercicios">
+                    <h2>Biblioteca de exercícios (galeria)</h2>
+                    <article class="card-exercicio">
+                        <img src="imagens/imagem_supino.jpeg" alt="Pessoa realizando supino" width="400" height="300">
+                        <h3>Supino</h3>
+                    </article>
+                    <article class="card-exercicio">
+                        <img src="imagens/imagem_agachamento.jpeg" alt="Pessoa realizando agachamento" width="400" height="300">
+                        <h3>Agachamento</h3>
+                    </article>
+                    <article class="card-exercicio">
+                        <img src="imagens/imagem_remada.jpeg" alt="Pessoa realizando remada" width="400" height="300">
+                        <h3>Remada</h3>
+                    </article>
+                </section>
+            </div>
+            <!-- PAINEL LATERAL -->
+            <aside class="painel-lateral">
+                <!-- ORIENTAÇÕES -->
+                <section class="orientacoes">
+                    <h2>Orientações de execução</h2>
+                    <ol>
+                        <li>Ajuste a postura antes de iniciar.</li>
+                        <li>Execute o movimento com controle.</li>
+                        <li>Respeite as orientações do profissional.</li>
+                    </ol>
+                </section>
+                <!-- DURANTE O TREINO -->
+                <section class="durante-treino">
+                    <h2>Durante o treino</h2>
+                    <label>
+                        <input type="checkbox">
+                        Série concluída
+                    </label>
+                    <p>Carga utilizada:</p>
+                    <input type="number" placeholder="1" min="0">
+                     <span>kg</span>
+                    <p>Alternativa: consultar treinador</p>
+                    <p>Descanso: 01:00</p>
+                    <button type="button">Iniciar descanso</button>
+                    <button type="button">Zerar cronômetro</button>
+                </section>
+            </aside>
+        </div>
+    </main>
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div>
+            <b>FIT KINESIS | Valdenir Costa</b>
+            <p>
+                Informações institucionais • Contato •
+                Redes sociais • Links rápidos
+            </p>
+        </div>
+        <nav class="links-rodape" aria-label="Links do rodapé">
+            <a href="index.html">Início</a>
+            <a href="../treinos/index.html">Treinos</a>
+            <a href="../saude/index.html">Saúde</a>
+            <a href="../loja/index.html">Loja</a>
+        </nav>
+        <p>
+            © Direitos reservados
+        </p>
+    </footer>
+</body>
+</html>
