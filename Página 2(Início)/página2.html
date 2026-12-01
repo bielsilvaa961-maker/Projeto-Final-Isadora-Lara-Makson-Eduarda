@@ -45,27 +45,20 @@
     <main class="container">
         <section class="introducao">
             <h1>Olá, aluno!</h1>
-            <p>
-                Bem-vindo de volta à Fit Kinesis.
-            </p>
+            <p>Bem-vindo de volta à Fit Kinesis.</p>
         </section>
         <section class="banner-inicio">
             <div>
-                <span class="etiqueta">
-                    FIT KINESIS
-                </span>
-                <h2>
-                    Movimento, disciplina e evolução.
-                </h2>
+                <span class="etiqueta">FIT KINESIS</span>
+                <h2>Movimento, disciplina e evolução.</h2>
             </div>
             <a href="../treinos/index.html" class="botao">
                 Ver meus treinos
             </a>
         </section>
-
-        <!-- CARTÕES DO PAINEL -->
+        <!-- Cartões do painel -->
         <section class="grid-inicio">
-            <!-- CARTÃO 1: MURAL DE NOVIDADES -->
+            <!-- Cartão 1 para mural de novidades -->
             <article class="card">
                 <h2>Mural de novidades</h2>
                 <ul class="lista">
@@ -80,7 +73,7 @@
                     </li>
                 </ul>
             </article>
-            <!-- CARTÃO 2: HORÁRIOS E EQUIPE -->
+            <!-- Cartão 2 para horários e equipe -->
             <article class="card">
                 <h2>Horários e equipe</h2>
                 <div class="informacao">
@@ -96,12 +89,10 @@
                     </p>
                 </div>
             </article>
-            <!-- CARTÃO 3: RESUMO DE ATIVIDADES -->
+            <!-- Cartão 3 para resumo das atividades -->
             <article class="card">
                 <h2>Resumo de atividades</h2>
-                <span class="etiqueta cinza">
-                    Treino de hoje
-                </span>
+                <span class="etiqueta cinza">Treino de hoje</span>
                 <div class="progresso">
                     <h3>Progresso: 3 de 5 etapas</h3>
                     <div
@@ -121,14 +112,12 @@
             </article>
         </section>
     </main>
-
     <!-- RODAPÉ -->
     <footer class="rodape">
         <div>
             <b>FIT KINESIS | Valdenir Costa</b>
-            <p>
-                Informações institucionais • Contato •
-                Redes sociais • Links rápidos
+            <p>Informações institucionais • Contato •
+                Redes sociais • Links rápidos   
             </p>
         </div>
         <nav class="links-rodape" aria-label="Links do rodapé">
@@ -141,6 +130,91 @@
             © Direitos reservados
         </p>
     </footer>
-</body>
 
+<script>
+// Uma mensagem de boas-vindas ao clicar no título
+// Seleciona o título que já existe no HTML.
+const titulo = document.querySelector(".introducao h1");
+// Define que o título poderá receber um clique.
+titulo.style.cursor = "pointer";
+// Quando o aluno clicar no título, aparece o alerta.
+titulo.addEventListener("click", function() {
+    alert("Seja bem-vindo à Fit Kinesis! Bons treinos e boa evolução!");
+});
+
+// Javascript para card interativo
+// Seleciona o primeiro cartão da página.
+const cardNovidades = document.querySelector(".grid-inicio .card:first-child");
+// Seleciona a lista de novidades que já existe nele.
+const listaNovidades = cardNovidades.querySelector(".lista");
+// Seleciona o título do cartão.
+const tituloNovidades = cardNovidades.querySelector("h2");
+// Controla a visibilidade da lista.
+let listaVisivel = true;
+// Indica que o título pode receber um clique.
+tituloNovidades.style.cursor = "pointer";
+tituloNovidades.addEventListener("click", function() {
+    if (listaVisivel === true) {
+        listaNovidades.style.display = "none";
+        listaVisivel = false;
+    } else {
+        listaNovidades.style.display = "block";
+        listaVisivel = true;
+    }
+});
+
+// Javascript no progresso do aluno
+// Seleciona o cartão de resumo das atividades.
+const cardProgresso = document.querySelector(".grid-inicio .card:last-child");
+// Seleciona o texto que apresenta o progresso.
+const textoProgresso = cardProgresso.querySelector(".progresso h3");
+// Seleciona a barra de progresso.
+const barraProgresso = cardProgresso.querySelector(".barra-progresso");
+// Seleciona a parte colorida da barra.
+const progressoAtual = cardProgresso.querySelector(".progresso-atual");
+// Define os valores iniciais.
+let etapasConcluidas = 3;
+const totalEtapas = 5;
+// Atualiza o texto e o tamanho da barra.
+function atualizarProgresso() {
+    textoProgresso.textContent =
+        "Progresso: " + etapasConcluidas + " de " + totalEtapas + " etapas";
+    progressoAtual.style.width =
+        (etapasConcluidas / totalEtapas * 100) + "%";
+    barraProgresso.setAttribute("aria-valuenow", etapasConcluidas);
+}
+// Atualiza a apresentação inicial.
+atualizarProgresso();
+// Permite clicar na barra.
+barraProgresso.style.cursor = "pointer";
+barraProgresso.addEventListener("click", function() {
+    if (etapasConcluidas < totalEtapas) {
+        etapasConcluidas = etapasConcluidas + 1;
+        atualizarProgresso();
+        if (etapasConcluidas === totalEtapas) {
+              alert("Parabéns! Você concluiu todas as etapas!");
+         }
+    } else {
+        alert("Todas as etapas já foram concluídas!");
+    }
+});
+
+// Javascript para personalizar a saudação
+// Seleciona o parágrafo que já existe na introdução.
+const textoBoasVindas = document.querySelector(".introducao p");
+// Indica que o texto pode receber um clique.
+textoBoasVindas.style.cursor = "pointer";
+textoBoasVindas.addEventListener("click", function() {
+    // Solicita o nome do aluno.
+    const nome = prompt("Qual é o seu nome?");
+    // Verifica se o nome foi preenchido.
+    if (nome !== null && nome.trim() !== "") {
+        titulo.textContent = "Olá, " + nome.trim() + "!";
+    } else {
+        alert("Você não informou um nome.");
+    }
+});
+console.log("JavaScript da Fit Kinesis funcionando!");
+</script>
+</body>
 </html>
