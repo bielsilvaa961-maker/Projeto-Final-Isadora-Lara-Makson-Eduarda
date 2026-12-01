@@ -1,3 +1,4 @@
+
 :root {
     --preto: #0D0D0D;
     --fundo: #141414;
@@ -23,7 +24,7 @@
     box-sizing: border-box;
 }
 
-body{
+body {
     font-family: Arial, Helvetica, sans-serif;
     background-color: var(--preto);
     color: var(--branco);
@@ -32,53 +33,52 @@ body{
     flex-direction: column;
 }
 
-/* CABEÇALHO E LOGO */
+/* CABEÇALHO */
 
-.cabecalho{
+.cabecalho {
+    min-height: 62px;
+    padding: 10px 2%;
     background-color: var(--preto);
-    min-height: 85px;
-    padding: 15px 4%;
+    border-bottom: 1px solid var(--borda);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
-    border-bottom: 1px solid var(--borda);
+    gap: 20px;
 }
 
-.logo h2{
-    font-size: 23px;
-    margin-bottom: 5px;
-    color: var(--branco);
+.logo h2 {
+    font-size: 20px;
+    margin-bottom: 4px;
 }
 
-.logo p{
-    font-size: 9px;
+.logo p {
+    font-size: 8px;
     color: var(--vermelho-suave);
     font-weight: bold;
 }
 
-/* MENU DE NAVEGAÇÃO */
-
-.menu{
+.menu {
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: 12px;
+    flex: 1;
 }
 
-.menu a{
+.menu a {
     color: var(--cinza-menu);
-    padding: 12px 17px;
-    font-size: 13px;
+    padding: 11px 18px;
+    font-size: 12px;
     text-decoration: none;
-    border-radius: 6px;
+    border-radius: 7px;
     transition: 0.3s;
 }
 
-.menu a:hover{
+.menu a:hover {
     background-color: var(--secundario);
 }
 
-.menu a.ativo{
+.menu a.ativo {
     background-color: var(--vermelho);
     color: var(--branco);
     font-weight: bold;
@@ -86,153 +86,366 @@ body{
 
 /* CONTEÚDO PRINCIPAL */
 
-.container{
+.container {
     width: 96%;
     max-width: 1400px;
-    margin: 0 auto;
-    padding: 25px 0;
+    margin: auto;
+    padding: 15px 0 35px;
     flex: 1;
 }
 
-.layout-treinos{
+.layout-treinos {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 22px;
     align-items: start;
 }
 
-.conteudo-principal{
+.conteudo-principal {
     min-width: 0;
 }
 
 /* FICHA DE TREINO */
 
-.ficha-treino{
-    margin-bottom: 15px;
+.ficha-treino {
+    margin-bottom: 12px;
 }
 
-.ficha-treino h1{
-    font-size: 26px;
-    margin-bottom: 8px;
+.ficha-treino h1 {
+    font-size: 24px;
+    margin-bottom: 7px;
 }
 
-.ficha-treino p{
+.ficha-treino p {
     color: var(--cinza);
-    font-size: 13px;
+    font-size: 12px;
 }
 
 /* DIAS DA SEMANA */
 
-.dias-semana{
+.dias-semana {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 30px;
     flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 30px;
 }
 
-.dia{
+.dia {
+    min-width: 60px;
+    padding: 9px 16px;
     background-color: var(--secundario);
     color: var(--branco);
     border: 1px solid var(--borda);
     border-radius: 8px;
-    padding: 10px 22px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
 }
 
-.dia:hover{
+.dia:hover {
     background-color: var(--grafite);
 }
 
-.dia.ativo{
+.dia.ativo {
     background-color: var(--vermelho);
     border-color: var(--vermelho);
-    color: var(--branco);
 }
 
 /* TABELA DE TREINOS */
 
-.tabela-treinos{
+.tabela-treinos {
     background-color: var(--cartao);
     border: 1px solid var(--borda);
     border-radius: 10px;
     overflow-x: auto;
-    margin-bottom: 22px;
+    margin-bottom: 5px;
 }
 
-.tabela-treinos h2{
-    font-size: 17px;
-    padding: 15px;
+.tabela-treinos h2 {
+    font-size: 15px;
+    padding: 12px;
 }
 
-.tabela-treinos table{
+.tabela-treinos table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
 }
 
-.tabela-treinos th{
-    background-color: var(--vermelho);
-    color: var(--branco);
-    padding: 12px;
-    font-size: 12px;
+.tabela-treinos th,
+.tabela-treinos td {
+    padding: 6px 11px;
+    font-size: 11px;
 }
 
-.tabela-treinos td{
-    padding: 9px 12px;
-    font-size: 12px;
+.tabela-treinos th {
+    background-color: var(--vermelho);
+    color: var(--branco);
+}
+
+.tabela-treinos td {
     color: var(--cinza);
 }
 
-.tabela-treinos tbody tr:nth-child(even){
+.tabela-treinos tbody tr:nth-child(even) {
     background-color: var(--secundario);
 }
 
-.tabela-treinos tbody tr:hover{
+.tabela-treinos tbody tr:hover {
     background-color: var(--grafite);
 }
 
 /* BIBLIOTECA DE EXERCÍCIOS */
 
-.biblioteca-exercicios{
+.biblioteca-exercicios {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    gap: 10px;
 }
 
-.biblioteca-exercicios h2{
+.biblioteca-exercicios h2 {
     grid-column: 1 / -1;
-    font-size: 16px;
-    margin-bottom: 0;
+    font-size: 14px;
+    margin-bottom: -5px;
 }
 
-.card-exercicio{
+.card-exercicio {
     background-color: var(--cartao);
     border: 1px solid var(--borda);
-    border-radius: 9px;
-    padding: 10px;
+    border-radius: 8px;
+    padding: 7px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     transition: 0.3s;
 }
 
-.card-exercicio:hover{
+.card-exercicio:hover {
     background-color: var(--secundario);
     border-color: var(--vermelho-suave);
 }
 
-.card-exercicio img{
-    width: 45px;
-    height: 35px;
+.card-exercicio img {
+    width: 40px;
+    height: 30px;
     object-fit: cover;
     border-radius: 5px;
 }
 
-.card-exercicio h3{
-    font-size: 13px;
+.card-exercicio h3 {
+    font-size: 11px;
+}
+
+/* PAINEL LATERAL */
+
+.painel-lateral {
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.orientacoes {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.orientacoes h2,
+.durante-treino h2 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.orientacoes h2 {
+    color: var(--coral);
+}
+
+.orientacoes ol {
+    padding-left: 20px;
+}
+
+.orientacoes li {
+    color: var(--cinza);
+    font-size: 11px;
+    line-height: 1.6;
+    padding: 4px 0 7px 4px;
+}
+
+.orientacoes li::marker {
+    color: var(--coral);
+    font-weight: bold;
+}
+
+/* DURANTE O TREINO */
+
+.durante-treino {
+    padding-top: 14px;
+}
+
+.durante-treino h2 {
+    margin-bottom: 12px;
+}
+
+.durante-treino label {
+    display: block;
+    color: var(--cinza);
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.durante-treino input[type="checkbox"] {
+    accent-color: var(--vermelho);
+    margin-right: 4px;
+}
+
+.durante-treino p {
+    color: var(--cinza);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.durante-treino input[type="number"] {
+    width: 55px;
+    padding: 5px;
+    background-color: var(--campo);
     color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+    outline: none;
+}
+
+.durante-treino input[type="number"]:focus {
+    border-color: var(--coral);
+}
+
+.durante-treino span {
+    color: var(--cinza);
+    font-size: 11px;
+}
+
+.durante-treino p:nth-of-type(2) {
+    font-size: 10px;
+}
+
+.durante-treino p:nth-of-type(3) {
+    color: var(--coral);
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* BOTÕES DO TREINO */
+
+.durante-treino button {
+    width: calc(50% - 5px);
+    padding: 9px 4px;
+    margin-top: 15px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.durante-treino button:first-of-type {
+    background-color: var(--vermelho);
+    color: var(--branco);
+    border: 1px solid var(--vermelho);
+}
+
+.durante-treino button:first-of-type:hover {
+    background-color: var(--vermelho-secundario);
+}
+
+.durante-treino button:last-of-type {
+    background-color: var(--secundario);
+    color: var(--branco);
+    border: 1px solid var(--borda);
+}
+
+.durante-treino button:last-of-type:hover {
+    background-color: var(--grafite);
+}
+
+/* RODAPÉ */
+
+.rodape {
+    background-color: var(--fundo);
+    border-top: 1px solid var(--borda);
+    padding: 12px 2%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.rodape b {
+    font-size: 11px;
+}
+
+.rodape p {
+    color: var(--cinza);
+    font-size: 9px;
+    margin-top: 6px;
+}
+
+.links-rodape {
+    display: flex;
+    gap: 12px;
+}
+
+.links-rodape a {
+    color: var(--cinza-menu);
+    font-size: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.links-rodape a:hover {
+    color: var(--coral);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 950px) {
+    .cabecalho {
+        flex-wrap: wrap;
+    }
+
+    .layout-treinos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .menu a {
+        padding: 9px;
+    }
+
+    .biblioteca-exercicios {
+        grid-template-columns: 1fr;
+    }
+
+    .tabela-treinos table {
+        min-width: 580px;
+    }
+
+    .rodape {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
