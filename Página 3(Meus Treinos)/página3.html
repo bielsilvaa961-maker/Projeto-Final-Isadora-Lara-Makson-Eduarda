@@ -154,5 +154,102 @@
             © Direitos reservados
         </p>
     </footer>
+
+<script>
+// Fazer funcionar uma seleção de dias
+const botoesDias = document.querySelectorAll(".dias-semana .dia");
+const linhasTreino = document.querySelectorAll(".tabela-treinos tbody tr");
+const tituloTabela = document.querySelector(".tabela-treinos h2");
+const nomesDias = [
+    "Segunda-feira",
+    "Terça-feira",
+    "Quarta-feira",
+    "Quinta-feira",
+    "Sexta-feira",
+    "Sábado"
+];
+botoesDias.forEach(function(botao, indice) {
+    botao.addEventListener("click", function() {
+        // Atualiza o botão selecionado
+        botoesDias.forEach(function(dia) {
+            dia.classList.remove("ativo");
+            dia.setAttribute("aria-pressed", "false");
+        });
+        botao.classList.add("ativo");
+        botao.setAttribute("aria-pressed", "true");
+        // Atualiza o título da tabela
+        tituloTabela.textContent = "Treino de " + nomesDias[indice];
+        // Mostra somente o treino selecionado
+        linhasTreino.forEach(function(linha, posicao) {
+            if (posicao === indice) {
+                linha.style.display = "table-row";
+            } else {
+                linha.style.display = "none";
+            }
+        });
+    });
+});
+
+// Cronômetro para descanso
+const botoesCronometro = document.querySelectorAll(".durante-treino button");
+const btnIniciar = botoesCronometro[0];
+const btnZerar = botoesCronometro[1];
+const textoDescanso = document.querySelector(".durante-treino p:last-of-type");
+let segundosRestantes = 60;
+let cronometro = null;
+
+// Atualiza o tempo na página
+function atualizarCronometro() {
+    let minutos = Math.floor(segundosRestantes / 60);
+    let segundos = segundosRestantes % 60;
+    if (minutos < 10) {
+        minutos = "0" + minutos;
+    }
+    if (segundos < 10) {
+        segundos = "0" + segundos;
+    }
+    textoDescanso.textContent = "Descanso: " + minutos + ":" + segundos;
+}
+
+// Iniciar descanso
+btnIniciar.addEventListener("click", function() {
+    // Evita iniciar vários cronômetros ao mesmo tempo
+    if (cronometro === null) {
+        // Se estiver zerado, inicia novamente em um minuto
+        if (segundosRestantes === 0) {
+            segundosRestantes = 60;
+            atualizarCronometro();
+        }
+        cronometro = setInterval(function() {
+            segundosRestantes--;
+            atualizarCronometro();
+            // Quando chegar ao final
+            if (segundosRestantes === 0) {
+                clearInterval(cronometro);
+                cronometro = null;
+                alert("Seu descanso terminou! Você pode continuar o treino.");
+            }
+        }, 1000);
+    }
+});
+
+// Zerar cronômetro
+btnZerar.addEventListener("click", function() {
+    clearInterval(cronometro);
+    cronometro = null;
+    segundosRestantes = 0;
+    atualizarCronometro();
+});
+
+// Javascript para condição para cronômetro
+atualizarCronometro();
+const linksTreinos = document.querySelectorAll('a[href="../treinos/index.html"]');
+linksTreinos.forEach(function(link) {
+    link.addEventListener("click", function() {
+        alert("Você está acessando sua área de treinos! Escolha o dia e consulte sua ficha.");
+    });
+});
+
+</script>
 </body>
 </html>
