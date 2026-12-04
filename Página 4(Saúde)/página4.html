@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saúde e Bem-estar - Fit Kinesis</title>
+    <link rel="stylesheet" href="página4.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <div class="logo">
+            <h2>FIT KINESIS</h2>
+            <p>MOVIMENTO, DISCIPLINA E EVOLUÇÃO</p>
+        </div>
+
+        <nav class="menu" aria-label="Menu principal">
+            <a href="../Página 2(Início)/página2.html">Início</a>
+            <a href="../Página 3(Meus Treinos)/página3.html">Meus Treinos</a>
+            <a href="página4.html"class="ativo" aria-current="page">Saúde</a>
+            <a href="../Página 5(Loja)/página5.html">Loja</a>
+            <a href="../Página 1(Login)/página1.html">Conta</a>
+            <a href="../Página 6(Administração)/página6.html">Admin</a>
+        </nav>
+
+        <a href="../Página 1(Login)/página1.html" class="perfil">Perfil</a>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="container">
+
+        <section class="titulo">
+            <h1>Saúde e Bem-estar</h1>
+            <p>Acompanhe hábitos e encontre orientações gerais.</p>
+        </section>
+
+        <!-- CARTÕES PRINCIPAIS -->
+
+        <section class="painel">
+
+            <!-- HIDRATAÇÃO-->
+
+            <article class="cartao hidratacao" id="hidratacao">
+
+                <h2>1. Hidratação</h2>
+
+                <div class="dados-hidratacao">
+                    <p>Água registrada hoje: <strong>4 copos</strong></p>
+
+                    <ol class="copos" aria-label="Registro demonstrativo de hidratação">
+                        <li class="preenchido"></li>
+                        <li class="preenchido"></li>
+                        <li class="preenchido"></li>
+                        <li class="preenchido"></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                    </ol>
+                </div>
+
+                <div class="acoes-hidratacao">
+                    <button type="button" class="botao-principal">Adicionar 1 copo</button>
+
+                    <span>Meta individual demonstrativa</span>
+                </div>
+            </article>
+
+            <!-- MINHA EVOLUÇÃO-->
+
+            <article class="cartao evolucao" id="evolucao">
+                <h2>3. Minha evolução</h2>
+                <p>Registros pessoais, medidas e conquistas.</p>
+
+                <div class="botoes-evolucao">
+                    <a href="#registros" class="botao-secundario">Comparar registros</a>
+                    <a href="#contato" class="botao-secundario">Lembrete</a>
+                </div>
+            </article>
+
+            <!-- ALIMENTAÇÃO E NUTRIÇÃO-->
+
+            <article class="cartao alimentacao" id="alimentacao">
+
+                <h2>2. Alimentação e nutrição</h2>
+
+                <ul class="lista-alimentacao">
+                    <li>
+                        <strong>Café da manhã</strong>
+                        <span>Pão, fruta e leite</span>
+                    </li>
+
+                    <li>
+                        <strong>Almoço</strong>
+                        <span>Refeição principal</span>
+                    </li>
+
+                    <li>
+                        <strong>Lanche</strong>
+                        <span>Fruta ou iogurte</span>
+                    </li>
+
+                    <li>
+                        <strong>Jantar</strong>
+                        <span>Refeição equilibrada</span>
+                    </li>
+                </ul>
+
+                <p class="observacao"> Contéudo informativo; acompanhamento individual com profissional habilitado.</p>
+            </article>
+
+            <!-- PROFISSIONAIS E CONTATO -->
+
+            <article class="cartao contato" id="contato">
+
+                <h2>4. Profissionais e contato</h2>
+
+                <p>Especialidades: prevenção, avaliação e agendamento.</p>
+
+                <form action="#" method="post">
+
+                    <div class="campos-linha">
+
+                        <div class="campo">
+                            <label for="nome">Nome</label>
+                            <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" placeholder="seu@gmail.com" required>
+                        </div>
+
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="Seu telefone">
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="especialidade">Especialidade</label>
+                        <select id="especialidade" name="especialidade" required>
+                            <option value="">Selecione uma especialidade</option>
+                            <option value="nutricao">Nutrição</option>
+                            <option value="educacao-fisica">Educação física</option>
+                            <option value="avaliacao">Avaliação</option>
+                            <option value="outros">Outros</option>
+                        </select>
+
+                    </div>
+
+                    <div class="campo">
+                        <label for="senha">Senha de acesso</label>
+                        <input type="password" id="senha" name="senha" placeholder="Crie uma senha" minlength="8" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" name="mensagem" placeholder="Sua dúvida ou solicitação..."></textarea>
+                    </div>
+
+                    <div class="confirmacao">
+
+                        <input type="checkbox" id="confirmacao" name="confirmacao" required>
+                        <label for="confirmacao">Confirmo que os dados estão corretos.</label>
+
+                    </div>
+
+                    <button type="submit" class="botao-principal">Enviar mensagem</button>
+                </form>
+            </article>
+                    
+        </section>
+
+        <!-- TABELA DE REGISTROS-->
+
+        <section class="registros" id="registros">
+            <h2>Meus registros</h2>
+            <p>Acompanhamento demonstrativo de hábitos e evolução.</p>
+
+            <table>
+                <caption>Registro pessoal de acompanhamento</caption>
+                <thead>
+
+                    <tr>
+                        <th scope="col">Acompanhamento</th>
+                        <th scope="col">Registro</th>
+                        <th scope="col">Observação</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <th scope="row">Hidratação</th>
+                        <td>4 copos</td>
+                        <td>Registro demonstrativo</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Alimentação</th>
+                        <td>Diária</td>
+                        <td>Hábitos alimentares</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Evolução</th>
+                        <td>Não registrado</td>
+                        <td>Atualização pessoal</td>
+                    </tr>
+                </tbody>
+
+                
+            </table>
+
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape">
+
+        <div>
+            <strong>FIT KINESIS | Valdenir Costa</strong>
+
+            <p>Informações institucionais - Contato - Redes sociais - Links rápidos</p>
+        </div>
+
+        <span>Direitos reservados</span>
+    </footer>
+    
+    
+</body>
+</html>
