@@ -54,4 +54,165 @@
             </a>
 
         </section>
+    
+        <!-- CATEGORIAS E PRODUTOS -->
 
+        <section class="conteudo">
+            <aside class="categorias">
+                <h2>Categorias</h2>
+                    <ul>
+                        <li>Roupas</li>
+                        <li>Suplementos</li>
+                        <li>Acessórios</li>
+                        <li>Tênis e calçados</li>
+                    </ul>
+
+            </aside>
+
+        <!-- GALERIA DE PRODUTOS -->
+
+            <section class="produtos" id="produtos" aria-label="Galeria de produtos">
+                <ol class="lista-produtos">
+                    <li class="produto">
+                        <img src="imagens/camisa-SPK-BASICA-PRETO--FRENTE-E-VERSO.webp"alt="Camiseta esportiva preta Fit Kinesis">
+                        
+                        <div class="informacoes">
+                            <h3>Camiseta esportiva</h3>
+                            <p>Camiseta esportiva preta Fit Kinesis.</p>
+                            <a href="#formulario" class="botao-produto">Ver produto</a>
+                        </div>
+                    </li>
+
+                    <li class="produto">
+                        <img src="imagens/D_NQ_NP_660612-MLB114184207122_082026-O-tenis-masculino-treino-caminhada-academia-cadarco-corrida.webp"alt="Tênis de treino preto com detalhes vermelhos">
+                            
+                        <div class="informacoes">
+                            <h3>Tênis de treino</h3>
+                            <p>Tênis para atividades físicas.</p>
+                            <a href="#formulario" class="botao-produto">Ver produto</a>
+                        </div>
+                    </li>
+
+                    <li class="produto">
+                        <img src="imagens/611UP54x0uL.AC_UF894,1000_QL80.jpg"alt="Garrafa reutilizável para hidratação durante o treino">
+                        <div class="informacoes">
+                            <h3>Garrafa reutilizável</h3>
+                            <p>Garrafa para hidratação durante os treinos.</p>
+                            <a href="#formulario" class="botao-produto">Ver produto</a>
+                        </div>
+                    </li>
+
+                    <li class="produto">
+                        <img src="imagens/71l0qVMxVlL.AC_UY1000.jpg"alt="Bolsa esportiva preta para acessórios">
+                        <div class="informacoes">
+                            <h3>Bolsa esportiva</h3>
+                            <p>Bolsa para transportar acessórios esportivos.</p>
+                            <a href="#formulario" class="botao-produto">Ver produto</a>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+        </section>
+
+        <!--TABELA DE PRODUTOS-->
+
+        <section class="tabela" id="tabela de produtos">
+            <h2>Produtos da loja</h2>
+            <table>
+                <caption>Lista de produtos disponíveis na loja Fit Kinesis</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Produto</th>
+                        <th scope="col">Categoria</th>
+                        <th scope="col">Descrição</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <th scope="row">Camiseta esportiva</th>
+                        <td>Roupas</td>
+                        <td>Camiseta esportiva Fit Kinesis</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Tênis de treino</th>
+                        <td>Tênis e calçados</td>
+                        <td>Tênis para atividades físicas</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Garrafa reutilizável</th>
+                        <td>Acessórios</td>
+                        <td>Garrafa para hidratação</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Bolsa esportiva</th>
+                        <td>Acessórios</td>
+                        <td>Bolsa para itens esportivos</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!--FORMULÁRIO-->
+
+        <section class="formulario" id="formulario">
+            <h2>Cadastro de interesse</h2>
+            <p>Preencha os dados para registrar seu interesse nos produtos</p>
+            <form action="#" method="post">
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome"
+                        placeholder="Digite seu nome" required>
+                </div>
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email"
+                        placeholder="Digite seu e-mail" required>
+                </div>
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha"
+                        placeholder="Crie uma senha" required minlength="8">
+                </div>
+                <div class="campo">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone"
+                        placeholder="Digite seu telefone" required>
+                </div>
+                <div class="campo">
+                    <label for="produto">Produto de interesse</label>
+                    <select id="produto" name="produto" required>
+                        <option value="">Selecione um produto</option>
+                        <option value="camiseta">Camiseta esportiva</option>
+                        <option value="tenis">Tênis de treino</option>
+                        <option value="garrafa">Garrafa reutilizável</option>
+                        <option value="bolsa">Bolsa esportiva</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" name="mensagem"
+                        placeholder="Digite sua mensagem"></textarea>
+                </div>
+                <div class="campo-checkbox">
+                    <input type="checkbox" id="termos" name="termos" required>
+                    <label for="termos">
+                        Confirmo que os dados informados estão corretos.
+                    </label>
+                </div>
+                <button type="submit">Enviar cadastro</button>
+            </form>
+        </section>
+    </main>
+
+    <!--RODAPÉ-->
+     
+    <footer class="rodapé">
+        <div>
+            <strong>FIT KINESIS | Valdenir Costa</strong>
+            <p>Informações institucionais • Contato • Redes sociais • Links rápidos</p>
+        </div>
+        <span>©️ Direitos reservados</span>
+    </footer>
+</body>
+</html>
