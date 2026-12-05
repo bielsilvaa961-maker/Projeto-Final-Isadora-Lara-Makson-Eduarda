@@ -84,6 +84,12 @@ body {
     font-weight: bold;
 }
 
+.perfil {
+    color: var(--cinza-claro);
+    font-size: 13px;
+    text-decoration: none;
+}
+
 /* CONTEÚDO PRINCIPAL */
 
 .container {
