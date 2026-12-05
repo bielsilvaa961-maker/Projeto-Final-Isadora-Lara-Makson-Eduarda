@@ -44,3 +44,446 @@ body {
     justify-content: space-between;
     gap: 25px;
 }
+
+.logo h2 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.logo p {
+    font-size: 9px;
+    color: var(--vermelho-suave);
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.menu a {
+    color: var(--cinza-menu);
+    padding: 12px 17px;
+    font-size: 13px;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    background-color: var(--secundario);
+}
+
+.menu a.ativo {
+    background-color: var(--vermelho);
+    color: var(--branco);
+    font-weight: bold;
+}
+
+.perfil {
+    color: var(--cinza-claro);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 0;
+    flex: 1;
+}
+
+.titulo {
+    margin-bottom: 25px;
+}
+
+.titulo h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.titulo p {
+    font-size: 15px;
+    color: var(--cinza);
+}
+
+/* ORGANIZAÇÃO DOS CARTÕES */
+
+.painel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.cartao {
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.cartao h2 {
+    color: var(--coral);
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.cartao > p {
+    font-size: 13px;
+    color: var(--cinza);
+    margin-bottom: 20px;
+}
+
+/* HIDRATAÇÃO */
+
+.dados-hidratacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dados-hidratacao p {
+    font-size: 13px;
+}
+
+.copos {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    list-style: none;
+}
+
+.copos li {
+    width: 15px;
+    height: 34px;
+    border: 2px solid var(--cinza-claro);
+    border-radius: 3px;
+}
+
+.copos .preenchido {
+    border-color: var(--coral);
+    background-color: var(--vermelho);
+}
+
+.acoes-hidratacao {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.acoes-hidratacao span {
+    font-size: 11px;
+    color: var(--cinza);
+}
+
+/* BOTÕES */
+
+.botao-principal {
+    background-color: var(--vermelho);
+    color: var(--branco);
+    border: none;
+    border-radius: 7px;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.botao-principal:hover {
+    background-color: var(--vermelho-secundario);
+}
+
+/* EVOLUÇÃO */
+
+.botoes-evolucao {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.botao-secundario {
+    background-color: var(--grafite);
+    color: var(--branco);
+    padding: 11px 18px;
+    border: 1px solid var(--borda);
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-secundario:hover {
+    background-color: var(--vermelho);
+}
+
+/* ALIMENTAÇÃO */
+
+.lista-alimentacao {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.lista-alimentacao li {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.lista-alimentacao span,
+.observacao {
+    color: var(--cinza);
+}
+
+.observacao {
+    font-size: 11px;
+    margin-top: 22px;
+    line-height: 1.5;
+}
+
+/* PROFISSIONAIS E CONTATO */
+
+.contato h2 {
+    margin-bottom: 12px;
+}
+
+.contato > p {
+    margin-bottom: 18px;
+}
+
+.contato form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.campos-linha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 11px;
+    background-color: var(--campo);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    color: var(--branco);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: 2px solid var(--coral);
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: var(--cinza);
+}
+
+.campo textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.confirmacao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.confirmacao input {
+    accent-color: var(--vermelho);
+}
+
+.confirmacao label {
+    font-size: 12px;
+    color: var(--cinza);
+}
+
+/* TABELA DE REGISTROS */
+
+.registros {
+    margin-top: 30px;
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 22px;
+    overflow-x: auto;
+}
+
+.registros h2 {
+    font-size: 20px;
+    color: var(--coral);
+    margin-bottom: 8px;
+}
+
+.registros > p {
+    font-size: 13px;
+    color: var(--cinza);
+    margin-bottom: 15px;
+}
+
+.registros table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.registros caption {
+    text-align: left;
+    padding: 10px 0;
+    color: var(--cinza);
+}
+
+.registros th,
+.registros td {
+    border: 1px solid var(--borda);
+    padding: 12px;
+    text-align: left;
+}
+
+.registros thead {
+    background-color: var(--vermelho);
+}
+
+.registros tbody th {
+    color: var(--coral);
+}
+
+.registros tbody td {
+    color: var(--cinza);
+}
+
+.registros tbody tr:nth-child(even) {
+    background-color: var(--secundario);
+}
+
+/* RODAPÉ */
+
+.rodape {
+    min-height: 85px;
+    background-color: var(--fundo);
+    border-top: 1px solid var(--borda);
+    padding: 20px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.rodape strong {
+    font-size: 13px;
+}
+
+.rodape p,
+.rodape span {
+    color: var(--cinza);
+    font-size: 11px;
+}
+
+.rodape p {
+    margin-top: 8px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 950px) {
+
+    .cabecalho {
+        flex-wrap: wrap;
+    }
+
+    .painel {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu {
+        width: 100%;
+        gap: 5px;
+    }
+
+    .menu a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .titulo h1 {
+        font-size: 25px;
+    }
+
+    .campos-linha {
+        grid-template-columns: 1fr;
+    }
+
+    .cartao,
+    .registros {
+        padding: 17px;
+    }
+
+    .dados-hidratacao {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .copos li {
+        width: 13px;
+        height: 30px;
+    }
+
+    .botoes-evolucao {
+        margin-top: 20px;
+    }
+
+    .registros table {
+        min-width: 480px;
+    }
+
+    .rodape {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
