@@ -347,3 +347,96 @@ body {
 }
 
 /* RODAPÉ */
+.rodape {
+    background-color: var(--fundo);
+    border-top: 1px solid var(--borda);
+    padding: 20px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.rodape strong {
+    font-size: 13px;
+}
+.rodape p,
+.rodape span {
+    color: var(--cinza);
+    font-size: 11px;
+}
+.rodape p {
+    margin-top: 8px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 950px) {
+    .cabecalho {
+        flex-wrap: wrap;
+    }
+    .conteudo {
+        grid-template-columns: 1fr;
+    }
+    .categorias ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .categorias li {
+        margin-bottom: 5px;
+    }
+}
+@media (max-width: 650px) {
+    .cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .menu {
+        width: 100%;
+        gap: 5px;
+    }
+    .menu a {
+        padding: 10px;
+        font-size: 12px;
+    }
+    .titulo h1 {
+        font-size: 25px;
+    }
+    .ofertas {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+    }
+    .ofertas h2 {
+        font-size: 18px;
+    }
+    .lista-produtos {
+        grid-template-columns: 1fr;
+    }
+    .produto {
+        min-height: 125px;
+    }
+     .produto img {
+        width: 95px;
+        min-width: 95px;
+        height: 85px;
+    }
+    .tabela table {
+        min-width: 550px;
+    }
+    .formulario {
+        padding: 18px;
+    }
+    .formulario form {
+        grid-template-columns: 1fr;
+    }
+     .campo:nth-child(6),
+    .campo-checkbox,
+    .formulario form button {
+        grid-column: auto;
+    }
+    .rodape {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
