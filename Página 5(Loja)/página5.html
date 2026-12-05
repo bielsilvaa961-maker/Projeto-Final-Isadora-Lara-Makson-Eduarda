@@ -297,28 +297,21 @@
     }
 
     // 4. MENU DROPDOWN NO BOTÃO "PERFIL ▾"
-// MENU DROPDOWN NO BOTÃO "PERFIL ▾"
-
     const linkPerfil = document.querySelector(".perfil");
-
     if (linkPerfil) {
         const wrapper = document.createElement("div");
         wrapper.className = "perfil-container";
-
         linkPerfil.parentNode.insertBefore(wrapper, linkPerfil);
         wrapper.appendChild(linkPerfil);
 
         const dropdown = document.createElement("div");
         dropdown.className = "dropdown-perfil";
-
         dropdown.innerHTML = `
             <a href="../Página 1(Login)/página1.html">Meu Perfil</a>
             <a href="#tabela-produtos">Catálogo Completo</a>
             <a href="../Página 1(Login)/página1.html">Sair</a>
         `;
-
         wrapper.appendChild(dropdown);
-    }
 
         linkPerfil.addEventListener("click", (e) => {
             e.preventDefault();
