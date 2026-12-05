@@ -1,0 +1,349 @@
+:root {
+    --preto: #0D0D0D;
+    --fundo: #141414;
+    --branco: #ffffff;
+    --cartao: #1C1C1C;
+    --secundario: #252525;
+    --campo: #262626;
+    --grafite: #303030;
+    --borda: #3D3D3D;
+    --cinza: #D9D9D9;
+    --cinza-menu: #D5D5D5;
+    --cinza-claro: #D9D9D9;
+    --coral: #FF6B6B;
+    --vermelho: #8B0000;
+    --vermelho-secundario: #A52A2A;
+    --vinho: #800020;
+    --vermelho-suave: #CD5C5C;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--preto);
+    color: var(--branco);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CABEÇALHO */
+.cabecalho {
+    min-height: 85px;
+    padding: 15px 4%;
+    background-color: var(--preto);
+    border-bottom: 1px solid var(--borda);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+.logo h2 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+.logo p {
+    font-size: 9px;
+    color: var(--vermelho-suave);
+    font-weight: bold;
+}
+.menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.menu a {
+    color: var(--cinza-menu);
+    padding: 12px 17px;
+    font-size: 13px;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+.menu a:hover {
+    background-color: var(--secundario);
+}
+.menu a.ativo {
+    background-color: var(--vermelho);
+    color: var(--branco);
+    font-weight: bold;
+}
+.perfil {
+    color: var(--cinza-claro);
+    font-size: 13px;
+    text-decoration: none;
+}
+/* CONTEÚDO PRINCIPAL */
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 0;
+    flex: 1;
+}
+.titulo {
+    margin-bottom: 22px;
+}
+.titulo h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+.titulo p {
+    color: var(--cinza);
+    font-size: 15px;
+}
+
+/* OFERTAS */
+.ofertas {
+    background: linear-gradient(to right, var(--vinho), var(--vermelho));
+    border-radius: 10px;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.ofertas h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+.ofertas p {
+    color: var(--cinza);
+    font-size: 14px;
+}
+.botao-ofertas {
+    background-color: var(--preto);
+    color: var(--branco);
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.botao-ofertas:hover {
+    background-color: var(--secundario);
+}
+
+/* CATEGORIAS E PRODUTOS */
+.conteudo {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+.categorias {
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 22px;
+}
+.categorias h2 {
+    color: var(--coral);
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+.categorias ul {
+    list-style: none;
+}
+.categorias li {
+    position: relative;
+    padding-left: 15px;
+    margin-bottom: 17px;
+    color: var(--cinza);
+    font-size: 14px;
+}
+.categorias li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    background-color: var(--vermelho);
+    border-radius: 50%;
+}
+
+/* GALERIA DE PRODUTOS */
+.lista-produtos {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+.produto {
+    min-height: 145px;
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.3s;
+}
+.produto:hover {
+    background-color: var(--secundario);
+    border-color: var(--vermelho-suave);
+}
+.produto img {
+    width: 115px;
+    height: 105px;
+    min-width: 115px;
+    object-fit: contain;
+}
+.informacoes {
+    flex: 1;
+    min-width: 0;
+}
+.informacoes h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+.informacoes p {
+    color: var(--cinza);
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+.botao-produto {
+    display: inline-block;
+    background-color: var(--vermelho);
+    color: var(--branco);
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.botao-produto:hover {
+    background-color: var(--vermelho-secundario);
+}
+
+/* TABELA */
+.tabela {
+    margin-top: 30px;
+    overflow-x: auto;
+}
+.tabela h2,
+.formulario h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+.tabela table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--cartao);
+    font-size: 13px;
+}
+.tabela caption {
+    text-align: left;
+    color: var(--cinza);
+    padding: 10px 0;
+}
+.tabela th,
+.tabela td {
+    border: 1px solid var(--borda);
+    padding: 12px;
+    text-align: left;
+}
+.tabela thead {
+    background-color: var(--vermelho);
+}
+.tabela tbody th {
+    color: var(--coral);
+}
+.tabela tbody td {
+    color: var(--cinza);
+}
+.tabela tbody tr:nth-child(even) {
+    background-color: var(--secundario);
+}
+
+/* FORMULÁRIO */
+.formulario {
+    margin-top: 30px;
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 25px;
+}
+.formulario > p {
+    color: var(--cinza);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+.formulario form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.campo label {
+    font-size: 13px;
+    font-weight: bold;
+}
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--campo);
+    color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+.campo textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: 2px solid var(--vermelho-suave);
+}
+.campo:nth-child(6),
+.campo-checkbox,
+.formulario form button {
+    grid-column: 1 / -1;
+}
+.campo-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.campo-checkbox label {
+    color: var(--cinza);
+    font-size: 12px;
+}
+.campo-checkbox input {
+    accent-color: var(--vermelho);
+}
+.formulario form button {
+    background-color: var(--vermelho);
+    color: var(--branco);
+    border: none;
+    border-radius: 7px;
+    padding: 13px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.formulario form button:hover {
+    background-color: var(--vermelho-secundario);
+}
+
+/* RODAPÉ */
