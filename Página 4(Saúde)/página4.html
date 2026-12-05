@@ -234,7 +234,82 @@
 
         <span>Direitos reservados</span>
     </footer>
-    
+
+     <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* HIDRATAÇÃO */
+
+        const botaoAgua = document.querySelector(".hidratacao .botao-principal");
+        const quantidadeAgua = document.querySelector(".dados-hidratacao strong");
+        const copos = document.querySelectorAll(".copos li");
+
+        let quantidade = 4;
+
+        botaoAgua.addEventListener("click", function() {
+
+            if (quantidade < 8) {
+
+                quantidade++;
+
+                quantidadeAgua.textContent = quantidade + " copos";
+
+                copos[quantidade - 1].classList.add("preenchido");
+
+                atualizarRegistros();
+
+            } else {
+
+                alert("Você já registrou os 8 copos demonstrativos!");
+
+            }
+
+        });
+
+
+        /* ATUALIZAÇÃO DOS REGISTROS */
+
+        const linhas = document.querySelectorAll(".registros tbody tr");
+
+        function atualizarRegistros() {
+
+            linhas[0].cells[1].textContent = quantidade + " copos";
+
+            linhas[0].cells[2].textContent = "Registro atualizado";
+
+        }
+
+
+        /* FORMULÁRIO DE CONTATO */
+
+        const formulario = document.querySelector(".contato form");
+
+        formulario.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const nome = document.getElementById("nome").value;
+            const email = document.getElementById("email").value;
+            const especialidade = document.getElementById("especialidade").value;
+            const senha = document.getElementById("senha").value;
+
+            if (nome === "" || email === "" || especialidade === "" || senha === "") {
+
+                alert("Preencha todos os campos obrigatórios!");
+
+            } else {
+
+                alert("Mensagem enviada com sucesso, " + nome + "!");
+
+                formulario.reset();
+
+            }
+
+        });
+
+    </script>
+
     
 </body>
 </html>
