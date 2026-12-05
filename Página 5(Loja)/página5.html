@@ -214,6 +214,158 @@
         </div>
         <span>©️ Direitos reservados</span>
     </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+    
+    // 1. FILTRO DE CATEGORIAS
+    const itensCategoria = document.querySelectorAll(".categorias li");
+    const produtos = document.querySelectorAll(".lista-produtos .produto");
+    const listaProdutos = document.querySelector(".lista-produtos");
+
+    itensCategoria.forEach(item => {
+        item.addEventListener("click", () => {
+            // Remove classe ativa de todas e coloca na clicada
+            itensCategoria.forEach(cat => cat.classList.remove("categoria-ativa"));
+            item.classList.add("categoria-ativa");
+
+            const categoriaSelecionada = item.getAttribute("data-categoria");
+            let encontrados = 0;
+
+            // Remove aviso anterior de categoria vazia se existir
+            const avisoVazio = document.getElementById("aviso-sem-produto");
+            if (avisoVazio) avisoVazio.remove();
+
+            produtos.forEach(produto => {
+                const catProduto = produto.getAttribute("data-categoria");
+                if (categoriaSelecionada === "todos" || catProduto === categoriaSelecionada) {
+                    produto.style.display = "flex";
+                    encontrados++;
+                } else {
+                    produto.style.display = "none";
+                }
+            });
+
+            // Caso clique em "Suplementos" (que ainda não tem card na lista)
+            if (encontrados === 0) {
+                const msg = document.createElement("p");
+                msg.id = "aviso-sem-produto";
+                msg.style.color = "#D9D9D9";
+                msg.style.padding = "20px";
+                msg.textContent = "Novos produtos desta categoria chegarão em breve!";
+                listaProdutos.appendChild(msg);
+            }
+        });
+    });
+
+    // 2. BOTÃO "VER PRODUTO" SELECIONA O ITEM NO FORMULÁRIO
+    const botoesProduto = document.querySelectorAll(".botao-produto");
+    const selectProduto = document.getElementById("produto");
+    const secaoFormulario = document.getElementById("formulario");
+
+    botoesProduto.forEach(botao => {
+        botao.addEventListener("click", () => {
+            const valorProduto = botao.getAttribute("data-produto");
+            if (selectProduto && valorProduto) {
+                selectProduto.value = valorProduto;
+                
+                // Efeito visual de destaque no formulário
+                secaoFormulario.classList.add("destaque-formulario");
+                setTimeout(() => {
+                    secaoFormulario.classList.remove("destaque-formulario");
+                }, 1500);
+            }
+        });
+    });
+
+    // 3. BOTÃO "VER PROMOÇÕES" EXIBE CUPOM DE DESCONTO
+    const botaoOfertas = document.querySelector(".botao-ofertas");
+    const boxOfertas = document.querySelector(".ofertas div");
+
+    if (botaoOfertas) {
+        botaoOfertas.addEventListener("click", () => {
+            if (!document.getElementById("cupom-aluno")) {
+                const cupom = document.createElement("p");
+                cupom.id = "cupom-aluno";
+                cupom.style.marginTop = "10px";
+                cupom.style.color = "#ffffff";
+                cupom.style.fontWeight = "bold";
+                cupom.innerHTML = 'Cupom ativado: <span style="background:#0D0D0D; padding:4px 8px; border-radius:4px;">FIT15</span> (15% OFF para alunos)';
+                boxOfertas.appendChild(cupom);
+            }
+        });
+    }
+
+    // 4. MENU DROPDOWN NO BOTÃO "PERFIL ▾"
+    const linkPerfil = document.querySelector(".perfil");
+    if (linkPerfil) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "perfil-container";
+        linkPerfil.parentNode.insertBefore(wrapper, linkPerfil);
+        wrapper.appendChild(linkPerfil);
+
+        const dropdown = document.createElement("div");
+        dropdown.className = "dropdown-perfil";
+        dropdown.innerHTML = `
+            <a href="../Página 1(Login)/página1.html">Meu Perfil</a>
+            <a href="#tabela-produtos">Catálogo Completo</a>
+            <a href="../Página 1(Login)/página1.html">Sair</a>
+        `;
+        wrapper.appendChild(dropdown);
+
+        linkPerfil.addEventListener("click", (e) => {
+            e.preventDefault();
+            dropdown.classList.toggle("aberto");
+        });
+
+        // Fecha o menu ao clicar fora dele
+        document.addEventListener("click", (e) => {
+            if (!wrapper.contains(e.target)) {
+                dropdown.classList.remove("aberto");
+            }
+        });
+    }
+
+    // 5. MÁSCARA DE TELEFONE E ENVIO REAL DO FORMULÁRIO
+    const inputTelefone = document.getElementById("telefone");
+    if (inputTelefone) {
+        inputTelefone.addEventListener("input", (e) => {
+            let valor = e.target.value.replace(/\D/g, "");
+            if (valor.length > 11) valor = valor.slice(0, 11);
+            
+            if (valor.length > 6) {
+                e.target.value = `(${valor.slice(0, 2)}) ${valor.slice(2, 7)}-${valor.slice(7)}`;
+            } else if (valor.length > 2) {
+                e.target.value = `(${valor.slice(0, 2)}) ${valor.slice(2)}`;
+            } else if (valor.length > 0) {
+                e.target.value = `(${valor}`;
+            }
+        });
+    }
+
+    const formulario = document.querySelector(".formulario form");
+    if (formulario) {
+        formulario.addEventListener("submit", (e) => {
+            e.preventDefault(); // Evita recarregar a página
+
+            const nome = document.getElementById("nome").value.trim();
+            const produtoTexto = selectProduto.options[selectProduto.selectedIndex].text;
+
+            // Remove mensagem antiga se já enviou antes
+            const avisoAntigo = formulario.querySelector(".aviso-feedback");
+            if (avisoAntigo) avisoAntigo.remove();
+
+            const aviso = document.createElement("div");
+            aviso.className = "aviso-feedback";
+            aviso.textContent = `Cadastro enviado com sucesso, ${nome}! Registramos seu interesse em: ${produtoTexto}.`;
+            
+            formulario.appendChild(aviso);
+            formulario.reset();
+        });
+    }
+});
+
+    </script>
     
 </body>
 </html>
