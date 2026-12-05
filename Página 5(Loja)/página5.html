@@ -74,7 +74,7 @@
             <section class="produtos" id="produtos" aria-label="Galeria de produtos">
                 <ol class="lista-produtos">
                     <li class="produto">
-                        <img src="imagens/camisa-SPK-BASICA-PRETO--FRENTE-E-VERSO.webp"alt="Camiseta esportiva preta Fit Kinesis">
+                        <img src="imagens/WhatsApp Image 2026-12-03 at 23.22.51 (1).jpeg"alt="Camiseta esportiva preta Fit Kinesis">
                         
                         <div class="informacoes">
                             <h3>Camiseta esportiva</h3>
@@ -84,7 +84,7 @@
                     </li>
 
                     <li class="produto">
-                        <img src="imagens/D_NQ_NP_660612-MLB114184207122_082026-O-tenis-masculino-treino-caminhada-academia-cadarco-corrida.webp"alt="Tênis de treino preto com detalhes vermelhos">
+                        <img src="imagens/WhatsApp Image 2026-12-03 at 23.22.51.jpeg"alt="Tênis de treino preto com detalhes vermelhos">
                             
                         <div class="informacoes">
                             <h3>Tênis de treino</h3>
@@ -94,7 +94,7 @@
                     </li>
 
                     <li class="produto">
-                        <img src="imagens/611UP54x0uL.AC_UF894,1000_QL80.jpg"alt="Garrafa reutilizável para hidratação durante o treino">
+                        <img src="imagens/WhatsApp Image 2026-12-03 at 23.22.51 (2).jpeg"alt="Garrafa reutilizável para hidratação durante o treino">
                         <div class="informacoes">
                             <h3>Garrafa reutilizável</h3>
                             <p>Garrafa para hidratação durante os treinos.</p>
@@ -103,7 +103,7 @@
                     </li>
 
                     <li class="produto">
-                        <img src="imagens/71l0qVMxVlL.AC_UY1000.jpg"alt="Bolsa esportiva preta para acessórios">
+                        <img src="imagens/WhatsApp Image 2026-12-03 at 23.22.51 (3).jpeg"alt="Bolsa esportiva preta para acessórios">
                         <div class="informacoes">
                             <h3>Bolsa esportiva</h3>
                             <p>Bolsa para transportar acessórios esportivos.</p>
@@ -297,21 +297,28 @@
     }
 
     // 4. MENU DROPDOWN NO BOTÃO "PERFIL ▾"
+// MENU DROPDOWN NO BOTÃO "PERFIL ▾"
+
     const linkPerfil = document.querySelector(".perfil");
+
     if (linkPerfil) {
         const wrapper = document.createElement("div");
         wrapper.className = "perfil-container";
+
         linkPerfil.parentNode.insertBefore(wrapper, linkPerfil);
         wrapper.appendChild(linkPerfil);
 
         const dropdown = document.createElement("div");
         dropdown.className = "dropdown-perfil";
+
         dropdown.innerHTML = `
             <a href="../Página 1(Login)/página1.html">Meu Perfil</a>
             <a href="#tabela-produtos">Catálogo Completo</a>
             <a href="../Página 1(Login)/página1.html">Sair</a>
         `;
+
         wrapper.appendChild(dropdown);
+    }
 
         linkPerfil.addEventListener("click", (e) => {
             e.preventDefault();
