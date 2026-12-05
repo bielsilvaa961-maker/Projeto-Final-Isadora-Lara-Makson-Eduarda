@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fit Kinesis - Painel administrativo</title>
-  <link rel="stylesheet" href="página6.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -108,6 +108,126 @@
     <p class="direitos">© Direitos reservados</p>
   </footer>
 
-  
+  <script>
+  const formulario = document.querySelector("form");
+  const campoTitulo = document.getElementById("titulo");
+  const campoMensagem = document.getElementById("mensagem");
+  const itensLista = document.querySelectorAll(".lista li");
+  const linksMenu = document.querySelectorAll(".menu a");
+  const CHAVE = "fitkinesis_comunicados";
+
+  function lerComunicados() {
+    try {
+      return JSON.parse(localStorage.getItem(CHAVE)) || [];
+    } catch (erro) {
+      return [];
+    }
+  }
+
+  function salvarComunicado(comunicado) {
+    const lista = lerComunicados();
+    lista.unshift(comunicado);
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(lista));
+    } catch (erro) {
+      return false;
+    }
+    return true;
+  }
+
+  function mostrarAviso(texto, tipo) {
+    let aviso = document.querySelector(".aviso");
+    if (!aviso) {
+      aviso = document.createElement("div");
+      aviso.className = "aviso";
+      document.body.appendChild(aviso);
+    }
+    aviso.textContent = texto;
+    aviso.className = "aviso " + tipo + " visivel";
+    clearTimeout(aviso.temporizador);
+    aviso.temporizador = setTimeout(function () {
+      aviso.classList.remove("visivel");
+    }, 3000);
+  }
+
+  function marcarErro(campo, comErro) {
+    campo.classList.toggle("erro", comErro);
+  }
+
+  formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+
+    const titulo = campoTitulo.value.trim();
+    const mensagem = campoMensagem.value.trim();
+
+    marcarErro(campoTitulo, titulo === "");
+    marcarErro(campoMensagem, mensagem === "");
+
+    if (titulo === "" || mensagem === "") {
+      mostrarAviso("Preencha o título e a mensagem.", "negativo");
+      (titulo === "" ? campoTitulo : campoMensagem).focus();
+      return;
+    }
+
+    const salvo = salvarComunicado({
+      titulo: titulo,
+      mensagem: mensagem,
+      data: new Date().toISOString()
+    });
+
+    if (!salvo) {
+      mostrarAviso("Não foi possível salvar o comunicado.", "negativo");
+      return;
+    }
+
+    formulario.reset();
+    mostrarAviso("Comunicado publicado com sucesso!", "positivo");
+  });
+
+  [campoTitulo, campoMensagem].forEach(function (campo) {
+    campo.addEventListener("input", function () {
+      marcarErro(campo, false);
+    });
+  });
+
+  itensLista.forEach(function (item) {
+    item.tabIndex = 0;
+
+    function selecionar() {
+      const jaAtivo = item.classList.contains("selecionado");
+      itensLista.forEach(function (outro) {
+        outro.classList.remove("selecionado");
+      });
+      if (!jaAtivo) {
+        item.classList.add("selecionado");
+        const nome = item.querySelector("strong").textContent;
+        mostrarAviso("Área selecionada: " + nome, "positivo");
+      }
+    }
+
+    item.addEventListener("click", selecionar);
+    item.addEventListener("keydown", function (evento) {
+      if (evento.key === "Enter" || evento.key === " ") {
+        evento.preventDefault();
+        selecionar();
+      }
+    });
+  });
+
+  linksMenu.forEach(function (link) {
+    link.addEventListener("click", function (evento) {
+      evento.preventDefault();
+      linksMenu.forEach(function (outro) {
+        outro.classList.remove("ativo");
+      });
+      link.classList.add("ativo");
+    });
+  });
+
+  document.querySelector(".botao-acesso").addEventListener("click", function (evento) {
+    evento.preventDefault();
+    mostrarAviso("Acesso administrativo disponível apenas em área separada.", "positivo");
+  });
+  </script>
 </body>
 </html>
