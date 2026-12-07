@@ -103,21 +103,18 @@ if (linkPerfil) {
 
     wrapper.appendChild(dropdown);
 
-    // ABRIR E FECHAR AO CLICAR NO PERFIL
     linkPerfil.addEventListener("click", function (evento) {
         evento.preventDefault();
 
         dropdown.classList.toggle("aberto");
     });
 
-    // FECHAR AO CLICAR FORA DO MENU
     document.addEventListener("click", function (evento) {
         if (!wrapper.contains(evento.target)) {
             dropdown.classList.remove("aberto");
         }
     });
 
-    // FECHAR DEPOIS DE ESCOLHER UMA OPÇÃO
     dropdown.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
             dropdown.classList.remove("aberto");

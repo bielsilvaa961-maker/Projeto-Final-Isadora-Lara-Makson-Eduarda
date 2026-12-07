@@ -365,8 +365,7 @@ if (linkPerfil) {
     const formulario = document.querySelector(".formulario form");
     if (formulario) {
         formulario.addEventListener("submit", (e) => {
-            e.preventDefault(); // Evita recarregar a página
-
+            e.preventDefault(); 
             const nome = document.getElementById("nome").value.trim();
             const produtoTexto = selectProduto.options[selectProduto.selectedIndex].text;
 

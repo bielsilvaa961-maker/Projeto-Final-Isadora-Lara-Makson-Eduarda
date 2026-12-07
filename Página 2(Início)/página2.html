@@ -136,14 +136,12 @@ const linkPerfil = document.querySelector(".perfil");
 
 if (linkPerfil) {
 
-    // Criar o contêiner do menu
     const wrapper = document.createElement("div");
     wrapper.className = "perfil-container";
 
     linkPerfil.parentNode.insertBefore(wrapper, linkPerfil);
     wrapper.appendChild(linkPerfil);
 
-    // Criar as opções do menu
     const dropdown = document.createElement("div");
     dropdown.className = "dropdown-perfil";
 
@@ -154,22 +152,19 @@ if (linkPerfil) {
     `;
 
     wrapper.appendChild(dropdown);
-
-    // ABRIR E FECHAR AO CLICAR NO PERFIL
     linkPerfil.addEventListener("click", function (evento) {
         evento.preventDefault();
 
         dropdown.classList.toggle("aberto");
     });
 
-    // FECHAR AO CLICAR FORA DO MENU
     document.addEventListener("click", function (evento) {
         if (!wrapper.contains(evento.target)) {
             dropdown.classList.remove("aberto");
         }
     });
 
-    // FECHAR DEPOIS DE ESCOLHER UMA OPÇÃO
+
     dropdown.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
             dropdown.classList.remove("aberto");
@@ -180,9 +175,9 @@ if (linkPerfil) {
 // Uma mensagem de boas-vindas ao clicar no título
 // Seleciona o título que já existe no HTML.
 const titulo = document.querySelector(".introducao h1");
-// Define que o título poderá receber um clique.
+
 titulo.style.cursor = "pointer";
-// Quando o aluno clicar no título, aparece o alerta.
+
 titulo.addEventListener("click", function() {
     alert("Seja bem-vindo à Fit Kinesis! Bons treinos e boa evolução!");
 });
@@ -190,13 +185,10 @@ titulo.addEventListener("click", function() {
 // Javascript para card interativo
 // Seleciona o primeiro cartão da página.
 const cardNovidades = document.querySelector(".grid-inicio .card:first-child");
-// Seleciona a lista de novidades que já existe nele.
 const listaNovidades = cardNovidades.querySelector(".lista");
-// Seleciona o título do cartão.
 const tituloNovidades = cardNovidades.querySelector("h2");
-// Controla a visibilidade da lista.
 let listaVisivel = true;
-// Indica que o título pode receber um clique.
+
 tituloNovidades.style.cursor = "pointer";
 tituloNovidades.addEventListener("click", function() {
     if (listaVisivel === true) {
@@ -211,16 +203,12 @@ tituloNovidades.addEventListener("click", function() {
 // Javascript no progresso do aluno
 // Seleciona o cartão de resumo das atividades.
 const cardProgresso = document.querySelector(".grid-inicio .card:last-child");
-// Seleciona o texto que apresenta o progresso.
 const textoProgresso = cardProgresso.querySelector(".progresso h3");
-// Seleciona a barra de progresso.
 const barraProgresso = cardProgresso.querySelector(".barra-progresso");
-// Seleciona a parte colorida da barra.
 const progressoAtual = cardProgresso.querySelector(".progresso-atual");
 // Define os valores iniciais.
 let etapasConcluidas = 3;
 const totalEtapas = 5;
-// Atualiza o texto e o tamanho da barra.
 function atualizarProgresso() {
     textoProgresso.textContent =
         "Progresso: " + etapasConcluidas + " de " + totalEtapas + " etapas";
@@ -228,7 +216,7 @@ function atualizarProgresso() {
         (etapasConcluidas / totalEtapas * 100) + "%";
     barraProgresso.setAttribute("aria-valuenow", etapasConcluidas);
 }
-// Atualiza a apresentação inicial.
+
 atualizarProgresso();
 // Permite clicar na barra.
 barraProgresso.style.cursor = "pointer";
@@ -247,12 +235,9 @@ barraProgresso.addEventListener("click", function() {
 // Javascript para personalizar a saudação
 // Seleciona o parágrafo que já existe na introdução.
 const textoBoasVindas = document.querySelector(".introducao p");
-// Indica que o texto pode receber um clique.
 textoBoasVindas.style.cursor = "pointer";
 textoBoasVindas.addEventListener("click", function() {
-    // Solicita o nome do aluno.
     const nome = prompt("Qual é o seu nome?");
-    // Verifica se o nome foi preenchido.
     if (nome !== null && nome.trim() !== "") {
         titulo.textContent = "Olá, " + nome.trim() + "!";
     } else {

@@ -139,7 +139,7 @@
             </aside>
         </div>
     </main>
-    <!-- RODAPÉ -->
+    <!-- Rodapé -->
     <footer class="rodape">
         <div>
             <b>FIT KINESIS | Valdenir Costa</b>
@@ -181,9 +181,9 @@ botoesDias.forEach(function(botao, indice) {
         });
         botao.classList.add("ativo");
         botao.setAttribute("aria-pressed", "true");
-        // Atualiza o título da tabela
+
         tituloTabela.textContent = "Treino de " + nomesDias[indice];
-        // Mostra somente o treino selecionado
+
         linhasTreino.forEach(function(linha, posicao) {
             if (posicao === indice) {
                 linha.style.display = "table-row";
@@ -204,7 +204,6 @@ if (linkPerfil) {
     linkPerfil.parentNode.insertBefore(wrapper, linkPerfil);
     wrapper.appendChild(linkPerfil);
 
-    // Criar as opções do menu
     const dropdown = document.createElement("div");
     dropdown.className = "dropdown-perfil";
 
@@ -216,21 +215,18 @@ if (linkPerfil) {
 
     wrapper.appendChild(dropdown);
 
-    // ABRIR E FECHAR AO CLICAR NO PERFIL
     linkPerfil.addEventListener("click", function (evento) {
         evento.preventDefault();
 
         dropdown.classList.toggle("aberto");
     });
 
-    // FECHAR AO CLICAR FORA DO MENU
     document.addEventListener("click", function (evento) {
         if (!wrapper.contains(evento.target)) {
             dropdown.classList.remove("aberto");
         }
     });
 
-    // FECHAR DEPOIS DE ESCOLHER UMA OPÇÃO
     dropdown.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
             dropdown.classList.remove("aberto");
@@ -262,9 +258,7 @@ function atualizarCronometro() {
 
 // Iniciar descanso
 btnIniciar.addEventListener("click", function() {
-    // Evita iniciar vários cronômetros ao mesmo tempo
     if (cronometro === null) {
-        // Se estiver zerado, inicia novamente em um minuto
         if (segundosRestantes === 0) {
             segundosRestantes = 60;
             atualizarCronometro();
