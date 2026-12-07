@@ -20,7 +20,9 @@
         <a href="../Página 1(Login)/página1.html">Conta</a>
         <a href="../Página 6(Administração)/página6.html">Admin</a>  
     </nav>
-    <a href="../Página 1(Login)/página1.html" class="perfil">Perfil</a>
+    <div class="perfil">
+      <a href="#">Perfil <small>▾</small></a>
+    </div>
     </header>
 </header>
     <!-- CONTEÚDO PRINCIPAL -->
@@ -191,6 +193,51 @@ botoesDias.forEach(function(botao, indice) {
         });
     });
 });
+const linkPerfil = document.querySelector(".perfil");
+
+if (linkPerfil) {
+
+    // Criar o contêiner do menu
+    const wrapper = document.createElement("div");
+    wrapper.className = "perfil-container";
+
+    linkPerfil.parentNode.insertBefore(wrapper, linkPerfil);
+    wrapper.appendChild(linkPerfil);
+
+    // Criar as opções do menu
+    const dropdown = document.createElement("div");
+    dropdown.className = "dropdown-perfil";
+
+    dropdown.innerHTML = `
+        <a href="../Página 1(Login)/página1.html">Meu Perfil</a>
+        <a href="../Página 5(Loja)/página5.html">Catálogo Completo</a>
+        <a href="../Página 1(Login)/página1.html">Sair</a>
+    `;
+
+    wrapper.appendChild(dropdown);
+
+    // ABRIR E FECHAR AO CLICAR NO PERFIL
+    linkPerfil.addEventListener("click", function (evento) {
+        evento.preventDefault();
+
+        dropdown.classList.toggle("aberto");
+    });
+
+    // FECHAR AO CLICAR FORA DO MENU
+    document.addEventListener("click", function (evento) {
+        if (!wrapper.contains(evento.target)) {
+            dropdown.classList.remove("aberto");
+        }
+    });
+
+    // FECHAR DEPOIS DE ESCOLHER UMA OPÇÃO
+    dropdown.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            dropdown.classList.remove("aberto");
+        });
+    });
+
+}
 
 // Cronômetro para descanso
 const botoesCronometro = document.querySelectorAll(".durante-treino button");

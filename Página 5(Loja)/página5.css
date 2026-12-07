@@ -72,11 +72,17 @@ body {
     color: var(--branco);
     font-weight: bold;
 }
-.perfil {
+.perfil a {
     color: var(--cinza-claro);
     font-size: 13px;
+    font-weight: 700;
     text-decoration: none;
 }
+
+.perfil a:hover {
+    color: var(--coral);
+}
+
 /* MENU DROPDOWN DO PERFIL */
 
 .perfil-container {
@@ -89,6 +95,14 @@ body {
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
+}
+
+/* MENU DROPDOWN DO PERFIL */
+
+.perfil-container {
+    position: relative;
+    display: flex;
+    align-items: center;
 }
 
 .dropdown-perfil {
@@ -116,6 +130,7 @@ body {
     color: var(--cinza);
     font-size: 12px;
     border-radius: 6px;
+    white-space: nowrap;
     transition: background 0.2s;
 }
 
@@ -123,6 +138,7 @@ body {
     background: var(--secundario);
     color: var(--branco);
 }
+
 /* CONTEÚDO PRINCIPAL */
 .container {
     width: 92%;

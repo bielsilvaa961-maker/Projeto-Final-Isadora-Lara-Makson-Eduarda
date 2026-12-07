@@ -80,10 +80,56 @@ body{
     font-weight: bold;
 }
 
-.perfil{
+.perfil a {
     color: var(--cinza-claro);
     font-size: 13px;
+    font-weight: 700;
     text-decoration: none;
+}
+
+.perfil a:hover {
+    color: var(--coral);
+}
+/* MENU DROPDOWN DO PERFIL */
+
+.perfil-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-perfil {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 180px;
+    padding: 8px;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+}
+
+.dropdown-perfil.aberto {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-perfil a {
+    display: block;
+    padding: 11px 12px;
+    color: var(--cinza);
+    font-size: 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.dropdown-perfil a:hover {
+    background: var(--secundario);
+    color: var(--branco);
 }
 
 .container{

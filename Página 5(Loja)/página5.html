@@ -28,7 +28,9 @@
 
         </nav>
 
-        <a href="../Página 1(Login)/página1.html" class="perfil"> Perfil ▾</a>
+    <div class="perfil">
+    <a href="#">Perfil <small>▾</small></a>
+    </div>
 
    </header>
 
@@ -297,34 +299,51 @@
     }
 
     // 4. MENU DROPDOWN NO BOTÃO "PERFIL ▾"
-    const linkPerfil = document.querySelector(".perfil");
-    if (linkPerfil) {
-        const wrapper = document.createElement("div");
-        wrapper.className = "perfil-container";
-        linkPerfil.parentNode.insertBefore(wrapper, linkPerfil);
-        wrapper.appendChild(linkPerfil);
+const linkPerfil = document.querySelector(".perfil");
 
-        const dropdown = document.createElement("div");
-        dropdown.className = "dropdown-perfil";
-        dropdown.innerHTML = `
-            <a href="../Página 1(Login)/página1.html">Meu Perfil</a>
-            <a href="#tabela-produtos">Catálogo Completo</a>
-            <a href="../Página 1(Login)/página1.html">Sair</a>
-        `;
-        wrapper.appendChild(dropdown);
+if (linkPerfil) {
 
-        linkPerfil.addEventListener("click", (e) => {
-            e.preventDefault();
-            dropdown.classList.toggle("aberto");
+    // Criar o contêiner do menu
+    const wrapper = document.createElement("div");
+    wrapper.className = "perfil-container";
+
+    linkPerfil.parentNode.insertBefore(wrapper, linkPerfil);
+    wrapper.appendChild(linkPerfil);
+
+    // Criar as opções do menu
+    const dropdown = document.createElement("div");
+    dropdown.className = "dropdown-perfil";
+
+    dropdown.innerHTML = `
+        <a href="../Página 1(Login)/página1.html">Meu Perfil</a>
+        <a href="../Página 5(Loja)/página5.html">Catálogo Completo</a>
+        <a href="../Página 1(Login)/página1.html">Sair</a>
+    `;
+
+    wrapper.appendChild(dropdown);
+
+    // ABRIR E FECHAR AO CLICAR NO PERFIL
+    linkPerfil.addEventListener("click", function (evento) {
+        evento.preventDefault();
+
+        dropdown.classList.toggle("aberto");
+    });
+
+    // FECHAR AO CLICAR FORA DO MENU
+    document.addEventListener("click", function (evento) {
+        if (!wrapper.contains(evento.target)) {
+            dropdown.classList.remove("aberto");
+        }
+    });
+
+    // FECHAR DEPOIS DE ESCOLHER UMA OPÇÃO
+    dropdown.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            dropdown.classList.remove("aberto");
         });
+    });
 
-        // Fecha o menu ao clicar fora dele
-        document.addEventListener("click", (e) => {
-            if (!wrapper.contains(e.target)) {
-                dropdown.classList.remove("aberto");
-            }
-        });
-    }
+}
 
     // 5. MÁSCARA DE TELEFONE E ENVIO REAL DO FORMULÁRIO
     const inputTelefone = document.getElementById("telefone");
